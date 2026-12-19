@@ -1,13 +1,22 @@
-import urllib.request
+import requests
 from pyspark.sql import functions as F
 
-zone_url = "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv"
-urllib.request.urlretrieve(zone_url, "/tmp/taxi_zones.csv")
+domain = "d37ci6vzurychx" + ".cloudfront.net"
+zone_url = f"https://{domain}/misc/taxi_zone_lookup.csv"
+volume_path = "/Volumes/nyc_taxi_lakehouse/bronze/landing_files/taxi_zone_lookup.csv"
+
+print("Fetching:", zone_url)
+headers = {"User-Agent": "Mozilla/5.0"}
+response = requests.get(zone_url, headers=headers)
+response.raise_for_status()
+
+with open(volume_path, "wb") as f:
+    f.write(response.content)
 
 df_zones = (
     spark.read.option("header", "true")
     .option("inferSchema", "true")
-    .csv("file:/tmp/taxi_zones.csv")
+    .csv(volume_path)
     .withColumn("_ingested_at", F.current_timestamp())
 )
 
