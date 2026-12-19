@@ -1,0 +1,16 @@
+﻿# dbt artifacts & credentials
+target/
+dbt_packages/
+logs/
+profiles.yml
+
+# Python & virtual environments
+venv/
+.venv/
+__pycache__/
+.env
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db
