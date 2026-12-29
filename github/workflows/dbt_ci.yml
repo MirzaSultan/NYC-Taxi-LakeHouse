@@ -1,0 +1,46 @@
+name: dbt CI Validation
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  dbt-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dbt-databricks
+        run: pip install dbt-databricks==1.13.2
+
+      - name: Run dbt compile & test
+        working-directory: ./dbt_nyc_taxi
+        env:
+          DBT_PROFILES_DIR: .
+          DBT_HOST: ${{ secrets.DBT_HOST }}
+          DBT_HTTP_PATH: ${{ secrets.DBT_HTTP_PATH }}
+          DBT_TOKEN: ${{ secrets.DBT_TOKEN }}
+        run: |
+          cat << 'EOF' > profiles.yml
+          dbt_nyc_taxi:
+            target: prod
+            outputs:
+              prod:
+                type: databricks
+                catalog: nyc_taxi_lakehouse
+                schema: silver
+                host: "{{ env_var('DBT_HOST') }}"
+                http_path: "{{ env_var('DBT_HTTP_PATH') }}"
+                token: "{{ env_var('DBT_TOKEN') }}"
+                threads: 1
+          EOF
+          dbt parse
+          dbt test --threads 1

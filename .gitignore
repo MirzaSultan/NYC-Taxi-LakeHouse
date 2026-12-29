@@ -9,6 +9,7 @@ logs/
 dbt_nyc_taxi/target/
 dbt_nyc_taxi/dbt_packages/
 dbt_nyc_taxi/logs/
+dbt_nyc_taxi/profiles.yml
 
 # VS Code & OS
 .vscode/
