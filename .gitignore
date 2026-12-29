@@ -1,16 +1,17 @@
-﻿# dbt artifacts & credentials
-target/
-dbt_packages/
-logs/
-profiles.yml
-
-# Python & virtual environments
-venv/
-.venv/
+﻿# Python Virtual Environment
+nyc-taxi-venv/
 __pycache__/
-.env
-*.pyc
+*.py[cod]
 
-# OS files
+
+# dbt Artifacts & Logs
+logs/
+dbt_nyc_taxi/target/
+dbt_nyc_taxi/dbt_packages/
+dbt_nyc_taxi/logs/
+
+# VS Code & OS
+.vscode/
 .DS_Store
 Thumbs.db
+.env

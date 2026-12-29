@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: bronze
+    catalog: nyc_taxi_lakehouse
+    schema: bronze
+    description: "Raw NYC TLC Yellow Taxi trip records and zone lookup ingested via weekly PySpark batches."
+    tables:
+      - name: raw_yellow_trips
+        description: "Raw weekly batches of January 2024 Yellow Taxi trips."
+      - name: raw_taxi_zones
+        description: "Lookup table mapping LocationID to NYC Borough, Zone, and Service Zone."
