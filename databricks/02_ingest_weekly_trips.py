@@ -53,7 +53,7 @@ df_weekly_batch = (
     df_full_month
     .filter(
         (F.col("tpep_pickup_datetime") > F.lit(last_date)) &
-        (F.col("tpep_pickup_datetime") <= F.date_add(F.lit(last_date), 7))
+        (F.col("tpep_pickup_datetime") <= F.date_add(F.lit(last_date), 8))
     )
     .withColumn("_ingested_at", F.current_timestamp())
 )
